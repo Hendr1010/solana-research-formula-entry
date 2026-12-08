@@ -81,6 +81,17 @@ if (stepOrder.join("") !== "12345") {
   throw new Error(`steps out of order or missing: ${stepOrder.join(",")}`);
 }
 
+// Every data source the formula promises must actually be named in it:
+// a named source that never appears in the text is a phantom feed the
+// desk would wire up and never read. Same for the routing/model tools.
+const SOURCES = ["Pyth", "Birdeye", "DeFiLlama", "Helius", "Santiment"];
+const TOOLS = ["GPT-4o-mini", "Telegram", "Discord", "PagerDuty"];
+for (const name of [...SOURCES, ...TOOLS]) {
+  if (!ENTRY.includes(name)) {
+    throw new Error(`named source/tool missing from entry: ${name}`);
+  }
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
